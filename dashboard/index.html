@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://bcplhbqcgyqzikayetaw.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Sana’a · Nefera Labs</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#f5f6f4;color:#182c2e}header{background:#11191e;color:white}nav,main{max-width:1170px;margin:auto;padding:20px 4%}nav,.line,.controls,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{height:78px}nav strong{letter-spacing:2px;font-size:14px}nav svg{width:34px}nav span{color:#d4af6a;border-left:1px solid #526065;padding-left:16px}nav button{margin-left:auto;background:#25383f}
+h1,h2,p{margin:0}h1{font-size:clamp(27px,4vw,38px);letter-spacing:-1.3px;line-height:1.2;margin:8px 0}h2{font-size:18px;letter-spacing:-.4px}small,.muted,summary,label{font-size:13px;color:#536568}small{display:block}button,input,select,.pick{font:inherit;border:1px solid #d5dfdd;border-radius:9px;background:white;color:inherit;padding:10px 12px;min-width:0}button,select,.pick,summary{cursor:pointer}button,.pick{color:white;background:#00665c;border:none;font-weight:600}button:hover,.pick:hover{filter:brightness(1.12)}button:disabled{opacity:.5}button.alt{background:white;border:1px solid #c9d6d4;color:#00665c}
+.line{justify-content:space-between}section,article{background:white;border:1px solid #dce2df;padding:22px;border-radius:15px}section,.controls,.cards{margin-top:18px}#gate{max-width:490px;margin:9vh auto 0;padding:36px;box-shadow:0 16px 50px #11222a08}#gate p{margin:14px 0 24px;color:#536568}.pick{display:block;text-align:center;font-size:16px;margin-bottom:14px}#file{position:absolute;width:1px;height:1px;opacity:0}.pick:focus-within{outline:3px solid #e4bb62}.tag{font-weight:700;letter-spacing:1.8px;font-size:11px;color:#00665c}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}article b{display:block;font-size:34px;letter-spacing:-1px;margin:4px 0}article:first-child{background:#064c49;color:white}article:first-child small{color:#d0ebe3}article:first-child .muted{color:#fff}
+.controls{gap:9px}.controls select,.controls input{display:block;margin-top:4px;font-size:14px}.controls{align-items:end}.legend{font-size:13px}.dot{display:inline-block;width:10px;height:10px;background:#087c70;border-radius:3px;margin-right:5px}.gold{background:#e1ac51}
+#chart{display:flex;gap:5px;height:226px;overflow:auto;margin-top:16px;background:repeating-linear-gradient(to top,#e6eeeb 0 1px,transparent 1px 44px);align-items:end}
+.col{flex:1;min-width:32px;display:flex;height:100%;flex-direction:column;justify-content:end;align-items:center;font-size:11px;color:#506669;white-space:nowrap}.col i{width:72%;max-width:56px;display:block;background:#087c70}.col i:first-of-type{background:#e1ac51;border-radius:4px 4px 0 0}.col b{margin-bottom:4px;color:#17383a}.col span{padding:6px 0;background:white;width:100%;text-align:center}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin-top:12px;white-space:nowrap}td,th{text-align:right;padding:11px;border-bottom:1px solid #edf0ee}td:first-child,th:first-child{text-align:left;padding-left:0}th{font-size:13px;color:#51676a}tr:last-child td{font-weight:700;border:0}
+#msg{color:#914322;text-align:center;margin-top:12px}#status{margin-top:12px}.note{background:#fff2d3;padding:6px 12px;border-radius:8px;color:#805000;font-size:13px;font-weight:600}details{margin:24px 0;color:#526365;font-size:14px}details p{margin:12px 0}
+@media(max-width:760px){.cards{grid-template-columns:1fr 1fr}article,section{padding:14px}article b{font-size:28px}nav span{display:none}.controls label{flex:1}.controls input,.controls select{width:100%}#gate{padding:24px}.controls input{min-width:123px}.line{gap:8px}}
+</style></head><body>
+<header><nav><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="none" stroke="#d4af6a" stroke-width="4" d="M4 33V6l22 27V6M36 6v27"/></svg><strong>NEFERA LABS</strong><span>Private analytics</span><button id="out" hidden>Sign out</button></nav></header>
+<main><section id="gate"><div class="tag">SANA’A &nbsp; / &nbsp; صَنْعَة</div><h1>Analytics sign-in</h1><p>Choose your Nefera dashboard key to view CV activity and Meridian deliveries.</p>
+<label class="pick">Choose sign-in key<input id="file" type="file" accept=".nefera"></label><small>Your key stays on this device. Sign out when you finish.</small></section>
+<div id="msg" role="alert"></div>
+<div id="report" hidden>
+<div class="line"><div><div class="tag">SANA’A &nbsp; / &nbsp; صَنْعَة</div><h1>CV activity</h1></div><div class="note" id="env"></div></div>
+<div class="controls">
+<label>Environment<select id="channel"><option value="test">Test</option><option value="production">Production</option></select></label>
+<label>Period<select id="range"><option value="1">Today</option><option value="-1">Yesterday</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option><option value="365">Last 365 days</option><option value="0">Custom</option></select></label>
+<label>From<input type="date" id="from"></label><label>To<input type="date" id="to"></label>
+<button id="apply">Refresh</button><button class="alt" id="export">Export CSV</button></div>
+<div id="status" class="muted" aria-live="polite"></div>
+<div id="result" hidden>
+<div class="cards" id="cards"></div>
+<section><div class="line"><h2>CVs created</h2><div class="legend"><span><i class="dot"></i>Personal</span><span><i class="dot gold"></i>Guest</span></div></div><div id="chart"></div></section>
+<section><h2>Activity by submission type</h2><div class="scroll"><table id="breakdown"></table></div></section>
+<section><h2>Daily activity</h2><div class="scroll"><table id="days"></table></div></section>
+<details><summary>How we count</summary>
+<p>A new CV counts once at first valid review or direct submission. Each assisted session can create one guest CV. Repeat views and language changes do not count. Updates count when a changed CV is reviewed or submitted again. Accounts count new local registrations.</p>
+<p>Voice means a voice result was available during creation. PDF counts share menus opened, including cancellations. Meridian receipts count confirmed deliveries on the day of confirmation. Conversion is the share of CVs created in the selected period with at least one confirmed delivery to date.</p>
+<p>Dates use Cairo time. Offline activity can arrive later. These counts describe activity, not unique people. Only instrumented builds contribute. Test data is excluded from production.</p></details>
+</div></div></main><script>
+'use strict';
+const $=id=>document.getElementById(id), day=86400000, enc=new TextEncoder(),alg={name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'};
+let key,seq=0,csv='',timer;
+const iso=n=>new Date(n).toISOString().slice(0,10);
+function dates(){
+ const n=+$('range').value;
+ if(n){const d=Date.parse(new Intl.DateTimeFormat('sv-SE',{timeZone:'Africa/Cairo'}).format(new Date()));
+ $('to').value=iso(d-(n<0?day:0));$('from').value=iso(d-(n<0?1:n-1)*day)}
+}
+const fields=['registered','created','updated','voice','pdf','received','converted'];
+const total=rows=>Object.fromEntries(fields.map(f=>[f,rows.reduce((n,r)=>n+r[f],0)]));
+const labels=['Accounts','New CVs','Updates','With voice','PDF opens','Receipts','Converted'];
+function table(id,head,rows){
+ $(id).innerHTML='<thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody>';
+}
+function render(rows,a,b,channel){
+ if(!Array.isArray(rows)||rows.some(r=>!/^\d{4}-\d\d-\d\d$/.test(r.day)||!['personal','guest'].includes(r.mode)||fields.some(f=>!Number.isSafeInteger(r[f])||r[f]<0)))throw Error();
+ const p=total(rows.filter(x=>x.mode==='personal')),g=total(rows.filter(x=>x.mode==='guest')),t=total(rows);
+ const rate=n=>t.created?(100*n/t.created).toFixed(1)+'%':'—';
+ $('env').textContent=channel==='test'?'Test activity only':'Production only';
+ $('cards').innerHTML=[['CVs created',t.created,p.created+' personal · '+g.created+' guest'],['Guest CVs',g.created,t.created?rate(g.created)+' of creations':'No creations'],['Meridian receipts',t.received,'Confirmed in period'],['CV conversion',rate(t.converted),t.converted+' of '+t.created+' delivered']].map(x=>'<article><div class="muted">'+x[0]+'</div><b>'+x[1]+'</b><small>'+x[2]+'</small></article>').join('');
+ table('breakdown',['Mode',...labels],[['Personal',p],['Guest',g],['Total',t]].map(([name,r])=>[name,...fields.map(f=>r[f])]));
+ const days=[],bars=new Map(),lines=[['Date','Mode',...labels]];
+ for(let d=a;d<=b;d+=day){
+  const date=iso(d),set=rows.filter(r=>r.day===date),all=total(set);
+  const [personal,guest]=['personal','guest'].map(mode=>{const x=total(set.filter(r=>r.mode===mode));lines.push([date,mode,...fields.map(f=>x[f])]);return x.created});
+  days.push([date,personal,guest,all.created,all.updated,all.received]);
+  const label=b-a>=31*day?date.slice(0,7):date.slice(5);
+  const v=bars.get(label)||[0,0];v[0]+=personal;v[1]+=guest;bars.set(label,v);
+ }
+ const max=Math.max(1,...Array.from(bars.values(),v=>v[0]+v[1]));
+ $('chart').innerHTML=Array.from(bars,([d,[x,y]])=>'<div class="col" title="'+d+' · Personal '+x+' · Guest '+y+'"><b>'+(x+y)+'</b><i style="height:'+y*165/max+'px"></i><i style="height:'+x*165/max+'px"></i><span>'+d+'</span></div>').join('');
+ table('days',['Date','Personal','Guest','Total CVs','Updates','Receipts'],days.reverse());
+ csv=lines.map(r=>r.join(',')).join('\r\n');
+ $('status').textContent=(rows.length?'':'No activity recorded for this period. ')+ 'Cairo dates · Refreshed '+new Date().toLocaleTimeString();
+ $('result').hidden=false;$('export').disabled=false;
+}
+function signout(){seq++;key=null;csv='';$('file').value='';$('gate').hidden=false;$('report').hidden=$('out').hidden=true;$('msg').textContent='';for(const id of ['days','chart','cards','breakdown','status'])$(id).replaceChildren()}
+function resetTimer(){clearTimeout(timer);timer=setTimeout(signout,15*60000)}
+async function refresh(){
+ const s=++seq;$('msg').textContent='';$('export').disabled=$('result').hidden=true;$('status').textContent='Loading…';
+ const a=$('from').valueAsNumber,b=$('to').valueAsNumber,environment=$('channel').value;
+ if(!(b>=a&&b-a<=365*day)){ $('status').textContent='Select up to 366 consecutive days.';return }
+ try{
+ const body=JSON.stringify({period_start:iso(a),period_end:iso(b),environment}),ts=String(Date.now());
+ const sig=await crypto.subtle.sign(alg,key,enc.encode('nefera-v1\nreport\n'+ts+'\n'+body));
+ const r=await fetch('https://bcplhbqcgyqzikayetaw.supabase.co/functions/v1/nefera-metrics/report',{method:'POST',redirect:'error',cache:'no-store',headers:{'content-type':'application/json','x-nefera-time':ts,'x-nefera-sign':btoa(String.fromCharCode(...new Uint8Array(sig)))},body,signal:AbortSignal.timeout(18000)});
+ if(!r.ok)throw Error();
+ const data=await r.json();if(s!==seq)return;
+ render(data.rows,a,b,environment);$('gate').hidden=true;$('report').hidden=$('out').hidden=false;resetTimer();
+ }catch{if(s===seq){signout();$('msg').textContent='Unable to load analytics. Check your key, clock and internet connection.'}}
+}
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{if(f.size>4096)throw Error();key=await crypto.subtle.importKey('pkcs8',await f.arrayBuffer(),alg,false,['sign']);dates();await refresh()}
+ catch{signout();$('msg').textContent='Choose a valid dashboard key.'}
+};
+$('out').onclick=signout;window.addEventListener('pagehide',signout);
+$('apply').onclick=$('range').onchange=$('channel').onchange=()=>{dates();refresh()};
+$('from').onchange=$('to').onchange=()=>{$('range').value='0';refresh()};
+$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='Sanaa-'+$('channel').value+'-'+$('from').value+'-'+$('to').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+</script></body></html>

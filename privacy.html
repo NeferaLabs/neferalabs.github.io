@@ -113,6 +113,11 @@
     li strong {
       color: var(--text);
     }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+      color: var(--text);
+    }
     .callout {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -156,7 +161,7 @@
     <article id="arabic" lang="ar" dir="rtl">
       <div class="badge" dir="ltr">Privacy Policy</div>
       <h1>سياسة الخصوصية لتطبيق صَنْعَة (Sana’a)</h1>
-      <p class="meta">تاريخ السريان: ٣٠ ديسمبر ٢٠٢٦ · المطوّر: Nefera Labs</p>
+      <p class="meta">آخر تحديث: ٣١ ديسمبر ٢٠٢٦ · المطوّر: Nefera Labs</p>
 
       <h2>١. مين مسؤول عن التطبيق وعن بياناتك؟</h2>
       <p>
@@ -183,13 +188,14 @@
         <li><strong>أي تفاصيل إضافية:</strong> أي نص تكتبه أو تمليه صوتيًا بإرادتك داخل سيرتك الذاتية.</li>
       </ul>
 
-      <h2>٤. الميكروفون والصلاحيات والإعلانات</h2>
+      <h2>٤. الميكروفون والصلاحيات وإحصاءات الاستخدام</h2>
       <ul>
         <li><strong>صلاحية الميكروفون (اختيارية):</strong> تُستخدم فقط عند رغبتك في الإدخال الصوتي. يمكنك الكتابة بدلًا من التسجيل وإيقاف صلاحية الميكروفون في أي وقت من إعدادات Android.</li>
         <li><strong>المعالجة الصوتية على جهازك:</strong> يحوّل التطبيق الصوت إلى نص مباشرةً على هاتفك باستخدام نموذج مدمج (Cohere Transcribe 2.0 Nano) دون إرسال تسجيلاتك الصوتية إلى سحابة خارجية (مثل Cohere أو Google). ولا يحتفظ التطبيق بالتسجيلات الصوتية بعد تحويلها إلى نص أو إلغائها.</li>
         <li><strong>صلاحيات لا نطلبها:</strong> التطبيق لا يطلب الموقع الجغرافي (الدقيق أو التقريبي أو في الخلفية)، أو الكاميرا، أو جهات الاتصال، أو الرسائل القصيرة، أو الإشعارات، أو الوصول الشامل للصور والملفات.</li>
-        <li><strong>الإنترنت:</strong> يُستخدم للميزات المتصلة بالشبكة فقط، مثل إرسال السيرة الذاتية لميريديان بموافقتك أو إرسال طلب حذف الحساب.</li>
-        <li><strong>لا إعلانات ولا تتبع:</strong> التطبيق الحالي لا يتضمن حزم إعلانات أو تحليلات أو تتبّع لأطراف خارجية.</li>
+        <li><strong>الإنترنت:</strong> يُستخدم للميزات المتصلة بالشبكة فقط، مثل إرسال السيرة الذاتية لميريديان بموافقتك، أو إرسال طلب حذف الحساب، أو تسجيل إحصاءات الاستخدام المجمّعة (غير الشخصية) الموضّحة أدناه.</li>
+        <li><strong>إحصاءات استخدام داخلية (دون بيانات شخصية):</strong> لمتابعة أداء التطبيق وتحسينه (مثل عدد الحسابات الجديدة، والسير الذاتية المنشأة في الوضع الشخصي أو وضع «لحد تاني»، والتحديثات، واستخدام الصوت، ومشاركة PDF، وعمليات الاستلام المؤكدة في ميريديان)، قد يرسل التطبيق أحداث استخدام غير شخصية ومشفّرة عبر HTTPS إلى جدول خاص على Supabase (<code>NeferaEvents</code>) يتضمّن فقط: التاريخ، نوع الاستخدام (شخصي/ضيف)، نوع الإجراء، ومُعرّفًا عشوائيًا (UUID) اختياريًا للسيرة. <strong>لا تُرسل أي أسماء أو أرقام هواتف أو إيميلات أو نصوص سير ذاتية أو تسجيلات صوتية أو رمز PIN ضمن هذه الإحصاءات.</strong></li>
+        <li><strong>لا إعلانات ولا تتبع خارجي:</strong> التطبيق الحالي لا يتضمن حزم إعلانات أو تحليلات أو تتبّع لأطراف خارجية.</li>
       </ul>
 
       <h2>٥. التخزين على جهازك وحماية رمز الدخول (PIN)</h2>
@@ -269,7 +275,7 @@
     <article id="english" lang="en" dir="ltr">
       <div class="badge">Privacy Policy</div>
       <h1>Sana’a (صَنْعَة) Privacy Policy</h1>
-      <p class="meta">Effective Date: December 30, 2026 · Developer: Nefera Labs</p>
+      <p class="meta">Last Updated: December 31, 2026 · Developer: Nefera Labs</p>
 
       <h2>1. Who Operates the App and Handles Your Data</h2>
       <p>
@@ -296,13 +302,14 @@
         <li><strong>Other content:</strong> Any additional details you voluntarily type or dictate into your CV.</li>
       </ul>
 
-      <h2>4. Microphone, Permissions, and Third-Party SDKs</h2>
+      <h2>4. Microphone, Permissions, and Usage Analytics</h2>
       <ul>
         <li><strong>Microphone permission (optional):</strong> Requested only if you choose voice input. You can type instead and revoke microphone access anytime in Android settings.</li>
         <li><strong>On-device voice transcription:</strong> Speech is converted to text locally on your phone using a bundled model (Cohere Transcribe 2.0 Nano). Voice audio is not sent to Cohere or Google cloud transcription services, and audio recordings are not saved after transcription or cancellation.</li>
         <li><strong>Permissions not requested:</strong> The app does not request precise, approximate, or background location, camera, contacts, SMS, notifications, or broad photo/file storage access.</li>
-        <li><strong>Internet access:</strong> Used only for network actions you initiate, such as sending your CV to Meridian with consent or submitting an account deletion request.</li>
-        <li><strong>No ads or tracking SDKs:</strong> The app does not include advertising, third-party analytics, tracking, or crash-reporting SDKs.</li>
+        <li><strong>Internet access:</strong> Used only for network actions such as sending your CV to Meridian with consent, submitting an account deletion request, or recording non-personal usage counts described below.</li>
+        <li><strong>First-party usage analytics (no personal data):</strong> To measure app usage and improve the product (new accounts, personal and guest CVs created, updates, voice usage, PDF sharing, and confirmed Meridian deliveries), the app may send encrypted (HTTPS) non-personal event records to a private Supabase table (<code>NeferaEvents</code>) containing only the date, mode (personal/guest), action type, and an optional random UUID. <strong>No names, phone numbers, email addresses, CV text, audio recordings, or PINs are included in these analytics events.</strong></li>
+        <li><strong>No ads or third-party tracking SDKs:</strong> The app does not include advertising, third-party analytics, tracking, or crash-reporting SDKs.</li>
       </ul>
 
       <h2>5. On-Device Storage and PIN Protection</h2>
